@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocVerify - Document Review System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DocVerify</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#review">Document Review</a>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <section class="hero">
+            <h1>DocVerify</h1>
+            <h2>Document Review System</h2>
+            <p>Upload a sample document and review its extracted text and sample fields.</p>
+        </section>
+
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Reviews</h3>
+                    <p id="totalReviews">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Successful Reviews</h3>
+                    <p id="successfulReviews">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Reviews with Issues</h3>
+                    <p id="issueReviews">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="review">
+            <h2>Document Review</h2>
+
+            <label for="documentInput">Select a sample document:</label>
+
+            <input
+                type="file"
+                id="documentInput"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <!-- Document Preview -->
+            <div id="documentPreview">
+                <p id="previewMessage">
+                    Document preview will appear here.
+                </p>
+
+                <img
+                    id="previewImage"
+                    src=""
+                    alt="Uploaded sample document"
+                    style="display:none; max-width:100%; max-height:350px; margin:20px auto; border-radius:10px;"
+                >
+            </div>
+
+            <button id="verifyBtn" type="button">
+                Review Document
+            </button>
+
+            <h3>Review Report</h3>
+
+            <pre id="resultContent">
+Your review report will appear here.
+            </pre>
+
+            <button id="downloadBtn" type="button">
+                Download Report
+            </button>
+        </section>
+
+        <section id="history">
+            <h2>Recent Review History</h2>
+
+            <div id="reviewHistory">
+                <p>No reviews yet.</p>
+            </div>
+
+            <button id="clearHistoryBtn" type="button">
+                Clear History
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>DocVerify | Educational Sample Document Review Project</p>
+        <p>This prototype does not verify official document authenticity.</p>
+    </footer>
+
+    <!-- OCR Library -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
